@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stillwater — Rest, finally.</title>
 <meta name="theme-color" content="#f6f7fb">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>@font-face{font-family:"ZhSong";src:local("Songti SC"),local("STSong"),local("STSongti-SC-Regular"),local("SimSun"),local("Noto Serif SC"),local("Source Han Serif SC");unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF,U+3000-303F;}
+@font-face{font-family:"ZhSong";font-weight:700;src:local("STSongti-SC-Bold"),local("Songti SC Bold"),local("Noto Serif SC Bold"),local("SimSun");unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF,U+3000-303F;}</style>
 <style>
 :root{--p:0;--sat:1;--accent:#4f6bff;--bg:#f6f7fb;--ink:#141826}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;transition:background .6s}
+body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue","ZhSong","Noto Serif SC","Songti SC",serif;background:var(--bg);color:var(--ink);overflow-x:hidden;transition:background .6s}
 #world{filter:saturate(var(--sat)) contrast(calc(1 + var(--p)*.25));will-change:filter}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
@@ -67,7 +70,7 @@ h2{font-size:clamp(30px,4.5vw,48px);letter-spacing:-.03em;line-height:1.1;font-w
 .wrong{color:#a01818}
 .bleed{text-shadow:0 0 1px rgba(120,0,0,.6)}
 .dark section h2,.dark .lead{color:#c9c4bd}
-.whisper{position:absolute;font-family:"Courier New",monospace;color:rgba(150,20,20,.55);font-size:13px;pointer-events:none;white-space:nowrap}
+.whisper{position:absolute;font-family:"Courier New","ZhSong","Noto Serif SC",monospace;color:rgba(150,20,20,.55);font-size:13px;pointer-events:none;white-space:nowrap}
 .eyeslot{position:fixed;inset:0;pointer-events:none;z-index:47}
 .eye{position:absolute;width:26px;height:10px;opacity:0;transition:opacity 2s}
 .eye:before,.eye:after{content:"";position:absolute;top:0;width:9px;height:6px;border-radius:50%;background:#e8e2c8;box-shadow:0 0 8px rgba(255,240,200,.6)}
@@ -77,8 +80,8 @@ h2{font-size:clamp(30px,4.5vw,48px);letter-spacing:-.03em;line-height:1.1;font-w
 #final{height:520vh;background:#000;padding:0}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
 #cor{position:absolute;inset:0;width:100%;height:100%}
-#caption{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#d9d2c3;font-family:"Songti SC","STSong","Times New Roman",serif;font-size:clamp(18px,3vw,28px);letter-spacing:.12em;padding:0 20px;text-shadow:0 0 12px #000;opacity:0;transition:opacity 1.5s}
-#end{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#ddd;opacity:0;pointer-events:none;font-family:"Courier New",monospace}
+#caption{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#d9d2c3;font-family:"Times New Roman","Songti SC","STSong","Noto Serif SC",SimSun,serif;font-size:clamp(18px,3vw,28px);letter-spacing:.12em;padding:0 20px;text-shadow:0 0 12px #000;opacity:0;transition:opacity 1.5s}
+#end{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#ddd;opacity:0;pointer-events:none;font-family:"Courier New","ZhSong","Noto Serif SC",monospace}
 #end h4{font-size:clamp(28px,6vw,64px);letter-spacing:.2em;color:#e6e0d0}
 #end p{margin-top:20px;font-size:14px;color:#777}
 #snd{position:fixed;right:16px;bottom:16px;z-index:60;background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 14px;font-size:13px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -153,10 +156,10 @@ h2{font-size:clamp(30px,4.5vw,48px);letter-spacing:-.03em;line-height:1.1;font-w
 <section id="signup" data-s="7"><div class="wrap" style="max-width:520px">
 <h2 id="sgh">Join the night</h2><p class="lead" id="sgl">Enter your name to begin.</p>
 <form id="form" onsubmit="return false"><input id="nm" placeholder="Your name" autocomplete="off"><a class="btn" style="width:100%;text-align:center" id="go">Continue</a></form>
-<p id="nmreply" style="text-align:center;margin-top:24px;font-family:'Courier New',monospace;color:#b33;min-height:2em"></p>
+<p id="nmreply" style="text-align:center;margin-top:24px;font-family:'Courier New','ZhSong','Noto Serif SC',monospace;color:#b33;min-height:2em"></p>
 </div></section>
 
-<section id="log" data-s="8" style="padding:140px 0"><div class="wrap" style="max-width:640px;font-family:'Courier New',monospace;font-size:15px;line-height:2;color:#9a958b" id="logtxt"></div></section>
+<section id="log" data-s="8" style="padding:140px 0"><div class="wrap" style="max-width:640px;font-family:'Courier New','ZhSong','Noto Serif SC',monospace;font-size:15px;line-height:2;color:#9a958b" id="logtxt"></div></section>
 </div>
 
 <section id="final"><div id="stage"><canvas id="cor"></canvas><div id="caption"></div>
