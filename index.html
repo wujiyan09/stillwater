@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stillwater — Rest, finally.</title>
+<meta name="theme-color" content="#f6f7fb">
+<style>
+:root{--p:0;--sat:1;--accent:#4f6bff;--bg:#f6f7fb;--ink:#141826}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;transition:background .6s}
+#world{filter:saturate(var(--sat)) contrast(calc(1 + var(--p)*.25));will-change:filter}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(246,247,251,.75);border-bottom:1px solid rgba(0,0,0,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:20px;display:flex;gap:10px;align-items:center}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#7b8cff,#4f6bff 60%,#2fd3c6);display:block}
+nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:#555c70}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(79,107,255,.3)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1px solid rgba(0,0,0,.12)}
+section{padding:110px 0;position:relative}
+.hero{padding:120px 0 90px;text-align:center}
+.pill{display:inline-block;font-size:13px;padding:6px 14px;border-radius:999px;background:#e8ebff;color:#3b51d9;font-weight:600;margin-bottom:22px}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,#4f6bff,#2fd3c6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:20px;color:#5a6178;max-width:620px;margin:22px auto 34px;line-height:1.5}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mock{margin:70px auto 0;max-width:880px;border-radius:22px;background:#fff;box-shadow:0 40px 80px rgba(20,24,38,.12);overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+.mock .bar{height:38px;background:#f1f2f6;display:flex;gap:7px;align-items:center;padding:0 14px}
+.mock .bar b{width:11px;height:11px;border-radius:50%;background:#ff5f57}.mock .bar b:nth-child(2){background:#febc2e}.mock .bar b:nth-child(3){background:#28c840}
+.mock .body{display:grid;grid-template-columns:200px 1fr;min-height:320px}
+.side{background:#fafbfd;border-right:1px solid #eee;padding:20px;text-align:left;font-size:14px;color:#6b7186;line-height:2.2}
+.main{padding:28px;text-align:left}
+.ring{width:150px;height:150px;border-radius:50%;background:conic-gradient(#4f6bff 0 78%,#e8ebff 0);display:grid;place-items:center;margin-bottom:18px}
+.ring span{width:118px;height:118px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:30px}
+.bars{display:flex;gap:8px;align-items:flex-end;height:80px}.bars i{flex:1;background:#dfe4ff;border-radius:6px}
+.logos{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;color:#9aa0b4;font-weight:700;font-size:20px;letter-spacing:.05em;margin-top:60px}
+h2{font-size:clamp(30px,4.5vw,48px);letter-spacing:-.03em;line-height:1.1;font-weight:800;text-align:center}
+.lead{text-align:center;color:#5a6178;font-size:18px;max-width:600px;margin:16px auto 56px;line-height:1.55}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border-radius:20px;padding:30px;border:1px solid rgba(0,0,0,.06);box-shadow:0 10px 30px rgba(20,24,38,.05);transition:transform .8s}
+.card .ic{width:46px;height:46px;border-radius:14px;background:#eef0ff;display:grid;place-items:center;font-size:22px;margin-bottom:18px}
+.card h3{font-size:19px;margin-bottom:8px}.card p{color:#62697f;line-height:1.55;font-size:15px}
+.t{display:flex;flex-direction:column;gap:18px}
+.t .face{width:52px;height:52px;border-radius:50%}
+.t q{font-size:16px;line-height:1.6;color:#2b3042;quotes:none}
+.t small{color:#8a90a3}
+.price .card{text-align:center}
+.price .amt{font-size:46px;font-weight:800;margin:14px 0}
+.price .hot{background:var(--ink);color:#fff}.price .hot p{color:#aab}
+.faq{max-width:720px;margin:0 auto}
+.faq details{background:#fff;border-radius:16px;padding:20px 24px;margin-bottom:12px;border:1px solid rgba(0,0,0,.06)}
+.faq summary{font-weight:600;cursor:pointer;list-style:none}
+.faq p{margin-top:12px;color:#62697f;line-height:1.6}
+.stat{display:flex;justify-content:space-around;flex-wrap:wrap;gap:30px;text-align:center}
+.stat b{display:block;font-size:52px;letter-spacing:-.03em}
+.stat span{color:#6b7186}
+/* --- decay layers --- */
+#grain,#vig,#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+#grain{opacity:0;mix-blend-mode:multiply}
+#vig{background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.95) 100%);opacity:0}
+#fx{z-index:49}
+.shadowman{position:fixed;bottom:-10vh;width:22vh;height:70vh;pointer-events:none;z-index:48;opacity:0;transition:opacity 1.2s;
+ background:radial-gradient(ellipse 30% 12% at 50% 9%,#000 98%,transparent),radial-gradient(ellipse 50% 60% at 50% 60%,#000 60%,transparent 72%);filter:blur(6px)}
+.wrong{color:#a01818}
+.bleed{text-shadow:0 0 1px rgba(120,0,0,.6)}
+.dark section h2,.dark .lead{color:#c9c4bd}
+.whisper{position:absolute;font-family:"Courier New",monospace;color:rgba(150,20,20,.55);font-size:13px;pointer-events:none;white-space:nowrap}
+.eyeslot{position:fixed;inset:0;pointer-events:none;z-index:47}
+.eye{position:absolute;width:26px;height:10px;opacity:0;transition:opacity 2s}
+.eye:before,.eye:after{content:"";position:absolute;top:0;width:9px;height:6px;border-radius:50%;background:#e8e2c8;box-shadow:0 0 8px rgba(255,240,200,.6)}
+.eye:before{left:0}.eye:after{right:0}
+#form input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #ccd;font-size:16px;margin-bottom:10px;background:#fff}
+/* final */
+#final{height:520vh;background:#000;padding:0}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+#cor{position:absolute;inset:0;width:100%;height:100%}
+#caption{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#d9d2c3;font-family:"Songti SC","STSong","Times New Roman",serif;font-size:clamp(18px,3vw,28px);letter-spacing:.12em;padding:0 20px;text-shadow:0 0 12px #000;opacity:0;transition:opacity 1.5s}
+#end{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#ddd;opacity:0;pointer-events:none;font-family:"Courier New",monospace}
+#end h4{font-size:clamp(28px,6vw,64px);letter-spacing:.2em;color:#e6e0d0}
+#end p{margin-top:20px;font-size:14px;color:#777}
+#snd{position:fixed;right:16px;bottom:16px;z-index:60;background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 14px;font-size:13px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media (max-width:820px){.grid3{grid-template-columns:1fr}.mock .body{grid-template-columns:1fr}.side{display:none}nav ul{display:none}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div id="world">
+<nav><div class="wrap"><a class="logo" href="#"><i></i>Stillwater</a>
+<ul><li>Product</li><li>Customers</li><li>Pricing</li><li>Docs</li></ul>
+<a class="btn" href="#pricing">Start free</a></div></nav>
+
+<header class="hero" data-s="0"><div class="wrap">
+<span class="pill">New · Stillwater 3.0 is here</span>
+<h1>Sleep better.<br><em>Wake up whole.</em></h1>
+<p class="sub">Stillwater is the AI sleep companion that listens through the night, learns your rhythms, and gently keeps you company until morning.</p>
+<div class="cta"><a class="btn" href="#pricing">Try 30 nights free</a><a class="btn ghost" href="#features">See how it works</a></div>
+<div class="mock"><div class="bar"><b></b><b></b><b></b></div><div class="body">
+<div class="side">● Tonight<br>Trends<br>Soundscapes<br>Companion<br>Settings</div>
+<div class="main"><div class="ring"><span>87</span></div><b>Sleep score: Great</b><p style="color:#778;margin:6px 0 18px">7h 42m · 4 cycles · 0 disturbances</p>
+<div class="bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:48%"></i></div></div></div></div>
+<div class="logos"><span>NORTHWIND</span><span>Halcyon</span><span>ORBITAL</span><span>moss&amp;co</span><span>Pale Labs</span></div>
+</div></header>
+
+<section id="features" data-s="1"><div class="wrap">
+<h2>Everything you need for deeper rest</h2>
+<p class="lead">Stillwater runs quietly on your phone, your tablet, the device in your hand right now.</p>
+<div class="grid3">
+<div class="card"><div class="ic">🌙</div><h3>Night listening</h3><p>On-device audio analysis tracks breathing, snoring and every small sound in the room.</p></div>
+<div class="card"><div class="ic">🧠</div><h3>Adaptive companion</h3><p>Our model learns your voice, your habits, and the way you turn over at 3 a.m.</p></div>
+<div class="card"><div class="ic">🔒</div><h3>Private by design</h3><p>Your data never leaves your device. It stays with you. Always with you.</p></div>
+</div></div></section>
+
+<section data-s="2"><div class="wrap">
+<div class="stat"><div><b>2.4M</b><span>nights tracked</span></div><div><b>94%</b><span>wake up rested</span></div><div><b id="neverc">11</b><span>users who never woke up</span></div></div>
+</div></section>
+
+<section id="testi" data-s="3"><div class="wrap">
+<h2>Loved by sleepers everywhere</h2>
+<p class="lead">Don't take our word for it. Take theirs.</p>
+<div class="grid3" id="tgrid"></div>
+</div></section>
+
+<section id="features2" data-s="4"><div class="wrap">
+<h2 id="h2b">It learns you. Slowly.</h2>
+<p class="lead" id="leadb">After 30 nights, Stillwater knows when you're about to wake up, before you do.</p>
+<div class="grid3">
+<div class="card"><div class="ic">👁</div><h3>Presence detection</h3><p>Stillwater knows when someone is in the room. It counts them. Last night it counted two.</p></div>
+<div class="card"><div class="ic">🚪</div><h3>Door alerts</h3><p>Get notified when the bedroom door opens. Don't get notified when it opens from the inside.</p></div>
+<div class="card"><div class="ic">🗣</div><h3>Sleep talking log</h3><p>Hear what you said last night. Hear who answered.</p></div>
+</div></div></section>
+
+<section id="pricing" class="price" data-s="5"><div class="wrap">
+<h2>Simple pricing</h2><p class="lead">Cancel anytime. It will not cancel you.</p>
+<div class="grid3">
+<div class="card"><h3>Rest</h3><div class="amt">$0</div><p>Basic tracking<br>7 nights of history<br>One companion</p></div>
+<div class="card hot"><h3>Deep</h3><div class="amt">$9</div><p>Unlimited history<br>Companion stays awake<br>Companion stays</p></div>
+<div class="card"><h3>Forever</h3><div class="amt">—</div><p>You don't choose this plan.<br>It chooses you.<br>No refunds.</p></div>
+</div></div></section>
+
+<section data-s="6"><div class="wrap">
+<h2>Frequently asked questions</h2><p class="lead">&nbsp;</p>
+<div class="faq">
+<details><summary>Does Stillwater work offline?</summary><p>Yes. Stillwater works without the internet, without power, and without your permission.</p></details>
+<details><summary>Can I turn off the microphone?</summary><p>You can turn off the icon.</p></details>
+<details><summary>Why does my screen get darker as I scroll?</summary><p>It's getting late, <span class="tz">friend</span>.</p></details>
+<details><summary>Who is standing behind me?</summary><p>Don't turn around. Keep scrolling. It's safer if you keep scrolling.</p></details>
+<details><summary>你为什么还在往下看？</summary><p>因为你想知道它长什么样子。它也想知道你长什么样子。</p></details>
+</div></div></section>
+
+<section id="signup" data-s="7"><div class="wrap" style="max-width:520px">
+<h2 id="sgh">Join the night</h2><p class="lead" id="sgl">Enter your name to begin.</p>
+<form id="form" onsubmit="return false"><input id="nm" placeholder="Your name" autocomplete="off"><a class="btn" style="width:100%;text-align:center" id="go">Continue</a></form>
+<p id="nmreply" style="text-align:center;margin-top:24px;font-family:'Courier New',monospace;color:#b33;min-height:2em"></p>
+</div></section>
+
+<section id="log" data-s="8" style="padding:140px 0"><div class="wrap" style="max-width:640px;font-family:'Courier New',monospace;font-size:15px;line-height:2;color:#9a958b" id="logtxt"></div></section>
+</div>
+
+<section id="final"><div id="stage"><canvas id="cor"></canvas><div id="caption"></div>
+<div id="end"><div><h4>它到了</h4><p id="endp"></p><p style="margin-top:40px"><a href="#" id="again" style="color:#555;pointer-events:auto">[ 回到顶部 · go back up ]</a></p></div></div></div></section>
+
+<canvas id="fx"></canvas><canvas id="grain"></canvas><div id="vig"></div>
+<div class="shadowman" id="sm"></div><div class="eyeslot" id="eyes"></div>
+<button id="snd">🔇 声音</button>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s), root=document.documentElement;
+const now=new Date(), hh=String(now.getHours()).padStart(2,'0'), mm=String(now.getMinutes()).padStart(2,'0');
+const ua=navigator.userAgent, dev=/iPad|Macintosh/.test(ua)&&navigator.maxTouchPoints>1?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android phone':/Mac/.test(ua)?'Mac':'computer';
+const city=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').split('/').pop().replace(/_/g,' ');
+let battery=null; navigator.getBattery&&navigator.getBattery().then(b=>battery=Math.round(b.level*100));
+
+/* testimonials that rot */
+const T=[["Maya R.","Product designer","I haven't slept this well in years. I barely remember waking up."],
+["Daniel K.","Founder, Orbital","The companion feature is incredible. It feels like someone is really there."],
+["Priya S.","Night nurse","My husband says I sleep with a smile now. He says I talk to someone."]];
+const T2=[["Maya R.","Product designer","I haven't woken up in years. I barely remember."],
+["Maya R.","Daniel K.","It feels like someone is really there. It feels like someone is really there. It feels like"],
+["Priya S.","","My husband says I don't sleep anymore. He says I stand by the window and smile."]];
+const T3=[["M̷a̷y̷a̷","","help me it is in the walls of the app"],["Maya","","help me"],["你","正在阅读","下一条评价是你的。"]];
+function face(seed,rot){const c=document.createElement('canvas');c.width=c.height=104;const g=c.getContext('2d');
+ const hue=[210,20,280][seed%3];g.fillStyle=rot>1?'#1a1a1a':`hsl(${hue},${60-rot*50}%,${80-rot*30}%)`;g.beginPath();g.arc(52,52,52,0,7);g.fill();
+ g.fillStyle=rot>1?'#ccc':'#f2d6c0';g.beginPath();g.ellipse(52,58,26,32,0,0,7);g.fill();
+ g.fillStyle='#222';const ey=rot>0?50:52, es=rot>1?7:3.5;
+ g.beginPath();g.arc(42,ey,es,0,7);g.arc(62,ey+(rot>0?3:0),es,0,7);g.fill();
+ if(rot>1){g.fillStyle='#000';g.beginPath();g.ellipse(52,76,6,12,0,0,7);g.fill();}
+ else{g.strokeStyle='#a55';g.lineWidth=2.5;g.beginPath();rot>0?g.arc(52,82,10,Math.PI*1.1,Math.PI*1.9):g.arc(52,66,10,.15*Math.PI,.85*Math.PI);g.stroke();}
+ return c.toDataURL();}
+function renderT(set,rot){$('#tgrid').innerHTML=set.map((t,i)=>`<div class="card t"><img class="face" src="${face(rot>1?0:i,rot)}" alt=""><q>“${t[2]}”</q><div><b>${t[0]}</b><br><small>${t[1]}</small></div></div>`).join('');}
+renderT(T,0);let tState=0;
+
+/* grain */
+const gc=$('#grain'),gg=gc.getContext('2d');gc.width=160;gc.height=160;gc.style.width='100%';gc.style.height='100%';gc.style.imageRendering='pixelated';
+const noiseFrames=[];for(let k=0;k<6;k++){const d=gg.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}noiseFrames.push(d)}
+
+/* eyes in the dark */
+const eyesEl=$('#eyes'),eyes=[];for(let i=0;i<9;i++){const e=document.createElement('div');e.className='eye';e.style.left=(5+Math.random()*88)+'%';e.style.top=(8+Math.random()*80)+'%';e.style.transform=`scale(${.6+Math.random()*1.2})`;eyesEl.appendChild(e);eyes.push(e)}
+
+/* text corruption */
+const swaps={'sleep':'sleeep','Sleep':'Sl eep','rest':'rust','better':'bitter','morning':'mourning','wake':'wait','companion':'compani0n','you':'yοu'};
+const corruptible=[...document.querySelectorAll('#features p,#features h3,.stat span,#testi .lead,#features2 p')];
+corruptible.forEach(el=>el.dataset.o=el.innerHTML);
+function corrupt(el,amt){let s=el.dataset.o;if(amt<=0){el.innerHTML=s;return}
+ for(const k in swaps){if(Math.random()<amt)s=s.split(k).join(`<span class="wrong">${swaps[k]}</span>`)}el.innerHTML=s}
+
+/* whispers */
+const W=['我看见你了','turn around','你不是一个人','it is '+hh+':'+mm,'别回头','why are you still awake','它在你后面','we can hear you breathing','把灯打开也没用','we know you\'re on your '+dev];
+const wl=[];function addWhisper(){const sec=document.querySelectorAll('section[data-s]')[4+Math.floor(Math.random()*5)];if(!sec)return;
+ const w=document.createElement('div');w.className='whisper';w.textContent=W[Math.floor(Math.random()*W.length)];w.style.left=Math.random()*80+'%';w.style.top=Math.random()*90+'%';w.style.transform=`rotate(${(Math.random()-.5)*20}deg)`;sec.appendChild(w);wl.push(w)}
+
+/* signup */
+$('#go').onclick=()=>{const n=($('#nm').value||'').trim()||'无名者';
+ $('#nmreply').textContent=`${n}。我们会记住这个名字。\n${n}，${n}，${n}……`;
+ window._name=n; W.push(n+'，回头看看',n+' '+n+' '+n); try{navigator.vibrate&&navigator.vibrate([60,200,60])}catch(e){} };
+
+/* log */
+const logLines=()=>[
+`[${hh}:${mm}:02] session opened · device: ${dev}${city?' · '+city:''}`,
+`[${hh}:${mm}:04] microphone: listening`,
+`[${hh}:${mm}:09] 1 person detected in room`,
+`[${hh}:${mm}:11] 2 people detected in room`,
+`[${hh}:${mm}:11] user is facing the screen. the other one is not.`,
+battery!=null?`[${hh}:${mm}:15] battery ${battery}%. it will be dark soon.`:`[${hh}:${mm}:15] power source: unknown`,
+`[${hh}:${mm}:20] 走廊的灯坏了。`,
+`[${hh}:${mm}:21] 它开始走过来了。`,
+`[${hh}:${mm}:22] 继续往下滑，${window._name||'你'}。停下来它会更快。`];
+let logShown=false;
+
+/* corridor */
+const cv=$('#cor'),cx=cv.getContext('2d');let W2,H2,dpr=Math.min(devicePixelRatio||1,2);
+function size(){W2=innerWidth;H2=innerHeight;cv.width=W2*dpr*.6;cv.height=H2*dpr*.6;cx.setTransform(dpr*.6,0,0,dpr*.6,0,0);
+ const f=$('#fx');f.width=W2*.5;f.height=H2*.5;f.style.width='100%';f.style.height='100%'}
+size();addEventListener('resize',size);
+let lightOn=1,nextFlick=0;
+function drawCorridor(q,t){ // q 0..1 progress within final
+ const w=W2,h=H2,vx=w/2+Math.sin(t*.0003)*6,vy=h*.46;
+ cx.fillStyle='#000';cx.fillRect(0,0,w,h);
+ const L=lightOn*(1-q*.35);
+ // rings receding
+ for(let i=14;i>=0;i--){const z=(i+ (t*.00002*(1-q))%1)/14, s=1-z*.94, a=(1-z)*.55*L;
+  const rw=w*.7*s, rh=h*.95*s;
+  cx.strokeStyle=`rgba(${200-z*120},${190-z*130},${170-z*130},${a})`;cx.lineWidth=2*s+.4;
+  cx.strokeRect(vx-rw/2,vy-rh*.55,rw,rh);
+  if(i%3==1){cx.fillStyle=`rgba(40,30,25,${a*.7})`;cx.fillRect(vx-rw/2+rw*.06,vy-rh*.35,rw*.12,rh*.75)} // doors
+  if(i%4==0){cx.fillStyle=`rgba(255,240,200,${a*.9*(i==4&&Math.sin(t*.004)>.6?.2:1)})`;cx.fillRect(vx-rw*.12,vy-rh*.55,rw*.24,3*s+1)} // lights
+ }
+ // floor glow
+ const gr=cx.createRadialGradient(vx,h,10,vx,h,h*.8);gr.addColorStop(0,`rgba(90,70,55,${.35*L})`);gr.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=gr;cx.fillRect(0,0,w,h);
+ // figure approaching
+ const fq=Math.min(1,Math.max(0,(q-.08)/.8)), sc=.04+Math.pow(fq,2.2)*1.6, fh=h*.95*sc, fw=fh*.32;
+ const fx=vx+Math.sin(t*.0011)*fw*.03, fy=vy-h*.95*.55*Math.max(sc,.04)+fh*.02+ (sc>1? (sc-1)*h*.15:0);
+ cx.save();cx.translate(fx,fy);
+ cx.fillStyle='#030202';cx.shadowColor='rgba(0,0,0,.9)';cx.shadowBlur=20*sc;
+ cx.beginPath();cx.ellipse(0,fh*.09,fw*.2,fh*.09,0,0,7);cx.fill(); // head
+ cx.beginPath();cx.moveTo(-fw*.18,fh*.17);cx.quadraticCurveTo(-fw*.55,fh*.3,-fw*.42,fh);cx.lineTo(fw*.42,fh);cx.quadraticCurveTo(fw*.55,fh*.3,fw*.18,fh*.17);cx.fill();
+ // long arms
+ cx.lineWidth=fw*.07;cx.strokeStyle='#030202';cx.beginPath();cx.moveTo(-fw*.35,fh*.25);cx.quadraticCurveTo(-fw*.55,fh*.6,-fw*.5,fh*.92);cx.moveTo(fw*.35,fh*.25);cx.quadraticCurveTo(fw*.6,fh*.55,fw*.48,fh*.93);cx.stroke();
+ // eyes
+ const ea=Math.min(1,fq*1.6)*(Math.sin(t*.0009)>.97?0:1);
+ cx.shadowColor='rgba(255,235,190,.9)';cx.shadowBlur=12;cx.fillStyle=`rgba(240,232,205,${ea})`;
+ cx.beginPath();cx.ellipse(-fw*.075,fh*.085,fw*.03,fh*.008+.6,0,0,7);cx.ellipse(fw*.075,fh*.085,fw*.03,fh*.008+.6,0,0,7);cx.fill();
+ if(fq>.85){cx.shadowBlur=0;cx.fillStyle=`rgba(0,0,0,${(fq-.85)*6})`;cx.beginPath();cx.ellipse(0,fh*.14,fw*.06,fh*.025*(fq-.8)*5,0,0,7);cx.fill()}
+ cx.restore();
+ // static near end
+ if(q>.82){const k=noiseFrames[(t/90|0)%6];gg.putImageData(k,0,0);cx.globalAlpha=Math.min(.5,(q-.82)*2.5);cx.drawImage(gc,0,0,w,h);cx.globalAlpha=1}
+}
+const caps=[[.02,'走廊尽头的灯，一直是亮着的。'],[.14,'直到你开始往下滑。'],[.26,'那里站着什么东西。'],[.38,'不要停。它只在你停下的时候移动。'],[.5,'……还是说，恰恰相反？'],[.62,()=>`现在是 ${hh}:${mm}。你身后那扇门，关好了吗？`],[.74,()=>`它已经看见你的 ${dev} 屏幕上的光了。`],[.86,'别抬头。'],[.94,'']];
+
+/* sound (opt-in) */
+let ac=null,master=null,soundOn=false,drone,whisperGain;
+function startAudio(){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+ const o1=ac.createOscillator(),o2=ac.createOscillator();o1.frequency.value=48;o2.frequency.value=48.7;o1.type='sawtooth';o2.type='sine';
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=180;drone=ac.createGain();drone.gain.value=0;
+ o1.connect(lp);o2.connect(lp);lp.connect(drone);drone.connect(master);o1.start();o2.start();
+ const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const n=ac.createBufferSource();n.buffer=buf;n.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=3;
+ whisperGain=ac.createGain();whisperGain.gain.value=0;n.connect(bp);bp.connect(whisperGain);whisperGain.connect(master);n.start();
+ const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.35;lg.gain.value=700;lfo.connect(lg);lg.connect(bp.frequency);lfo.start();}
+$('#snd').onclick=()=>{if(!ac)startAudio();soundOn=!soundOn;ac.resume();master.gain.setTargetAtTime(soundOn?.5:0,ac.currentTime,.3);$('#snd').textContent=soundOn?'🔊 声音':'🔇 声音'};
+
+/* cursor / touch trail */
+const fxc=$('#fx'),fg=fxc.getContext('2d');let ptr={x:-99,y:-99},trail=[];
+addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY});
+addEventListener('touchmove',e=>{const t=e.touches[0];ptr.x=t.clientX;ptr.y=t.clientY},{passive:true});
+
+/* main loop */
+let p=0,sy=0,lastGrain=0,lastWhisper=0,lastGlitch=0,glitchOn=false,fin=$('#final'),stage=0;
+function frame(t){
+ sy=scrollY;const docH=document.documentElement.scrollHeight-innerHeight;const fTop=fin.offsetTop;
+ const pre=Math.min(1,sy/Math.max(1,fTop-innerHeight*.3)); p=pre;
+ const q=Math.min(1,Math.max(0,(sy-fTop)/(fin.offsetHeight-innerHeight)));
+ root.style.setProperty('--sat',Math.max(0,1-p*1.15).toFixed(3));root.style.setProperty('--p',p.toFixed(3));
+ // background darkens after 45%
+ const dk=Math.min(1,Math.max(0,(p-.45)/.4));const bgL=Math.round(247-dk*240);document.body.style.background=`rgb(${bgL},${bgL-dk*2|0},${bgL-dk*4|0})`;
+ document.body.classList.toggle('dark',dk>.5);
+ document.querySelectorAll('.card').forEach((c,i)=>{if(dk>0){c.style.background=`rgba(${255-dk*235|0},${255-dk*240|0},${255-dk*240|0},1)`;c.style.color=dk>.5?'#bbb':'';c.style.borderColor=`rgba(${dk*120|0},0,0,.3)`}else{c.style.background='';c.style.color=''}
+  if(!RM&&p>.3)c.style.transform=`translate(${Math.sin(i*1.7+t*.0004)*(p-.3)*14}px,${Math.cos(i+t*.0003)*(p-.3)*10}px) rotate(${(p-.3)*Math.sin(i*3.1)*3}deg)`;else c.style.transform=''});
+ $('nav').style.opacity=1-dk;
+ // corruption thresholds (stateful, cheap)
+ const ns=p<.18?0:p<.3?1:p<.5?2:3;
+ if(ns!==stage){stage=ns;corruptible.forEach(el=>corrupt(el,[0,.25,.6,1][ns]));
+  if(ns>=2&&tState<1){renderT(T2,1);tState=1} if(ns>=3&&tState<2){renderT(T3,2);tState=2}
+  if(ns<2&&tState){renderT(T,0);tState=0}
+  $('#neverc').textContent=ns>=1?'∞':'11';
+  $('#h2b').textContent=ns>=2?'It learns you. It is learning you now.':'It learns you. Slowly.';
+  $('.hero h1').innerHTML=ns>=3?'Sleep.<br><em>Don\'t wake up.</em>':'Sleep better.<br><em>Wake up whole.</em>';
+ }
+ // grain & vignette
+ $('#grain').style.opacity=Math.max(0,(p-.25)*.35+(q>0?.15:0)).toFixed(3);$('#vig').style.opacity=Math.max(0,(p-.35)*1.4).toFixed(3);
+ if(t-lastGrain>110&&p>.25){gg.putImageData(noiseFrames[(Math.random()*6)|0],0,0);lastGrain=t}
+ // glitch: at most once every 700ms (<3Hz), slices offset
+ const dw=$('#world');
+ if(!RM&&p>.4&&q==0&&t-lastGlitch>700){lastGlitch=t;if(Math.random()<(p-.4)*1.2){glitchOn=true;dw.style.transform=`translateX(${(Math.random()-.5)*14*p}px) skewX(${(Math.random()-.5)*2*p}deg)`;setTimeout(()=>{dw.style.transform=''},120)}}
+ // shadow man peeks from side
+ const sm=$('#sm');if(p>.55&&p<.98&&q==0){sm.style.opacity=Math.min(.85,(p-.55)*2);sm.style.left=(Math.sin(t*.00007)>0?-6:88)+'vw'}else sm.style.opacity=0;
+ // eyes
+ eyes.forEach((e,i)=>e.style.opacity=(p>.62+i*.035&&q<.05)?(Math.sin(t*.001+i*9)>.9?0:1):0);
+ // whispers
+ if(p>.5&&t-lastWhisper>900&&wl.length<40){addWhisper();lastWhisper=t}
+ // log typing
+ if(p>.8&&!logShown){logShown=true;const L=logLines();let i=0;const el=$('#logtxt');const iv=setInterval(()=>{if(i>=L.length)return clearInterval(iv);el.innerHTML+=L[i++].replace(/2 people|the other one/g,'<span style="color:#c33">$&</span>')+'<br>'},650)}
+ // cursor trail: dark hands follow
+ fg.clearRect(0,0,fxc.width,fxc.height);
+ if(p>.6&&ptr.x>0){trail.push({x:ptr.x*.5,y:ptr.y*.5});if(trail.length>24)trail.shift();
+  trail.forEach((pt,i)=>{fg.fillStyle=`rgba(${q>0?200:120},0,0,${i/trail.length*.25*p})`;fg.beginPath();fg.arc(pt.x+(Math.random()-.5)*3,pt.y,(24-i)*.6+2,0,7);fg.fill()})}
+ // final scene
+ if(q>0||sy>fTop-innerHeight){
+  if(t>nextFlick){lightOn=lightOn?(Math.random()<.3?.25:1):1;nextFlick=t+(lightOn<1?180:600+Math.random()*1800);} // ≤~2.5Hz
+  if(RM)lightOn=1;
+  drawCorridor(q,t);
+  let c='';for(const [k,v] of caps)if(q>=k)c=typeof v=='function'?v():v;const ce=$('#caption');if(ce.dataset.c!==c){ce.style.opacity=0;setTimeout(()=>{ce.textContent=c;ce.style.opacity=c?1:0},500);ce.dataset.c=c}
+  const end=$('#end');end.style.opacity=q>.965?Math.min(1,(q-.965)*30):0;
+  $('#endp').textContent=`${hh}:${mm} · ${dev}${city?' · '+city:''} · 它现在知道你在哪里了`;
+ }
+ if(ac&&soundOn){drone.gain.setTargetAtTime(Math.max(0,p-.2)*.5+q*.4,ac.currentTime,.4);whisperGain.gain.setTargetAtTime(Math.max(0,p-.55)*.12+q*.15,ac.currentTime,.4)}
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+document.querySelectorAll('.tz').forEach(e=>e.textContent=`friend. It's ${hh}:${mm} where you are`);
+$('#again').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'instant'});setTimeout(()=>{document.querySelector('.pill').textContent='Welcome back. We missed you. 它也是。'},300)};
+})();
+</script>
+</body>
+</html>
